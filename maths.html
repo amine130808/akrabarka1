@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ matiere.nom }}{% endblock %}
+{% block content %}
+<div style="padding:2rem 0">
+  <a href="{{ url_for('dashboard') }}" style="font-size:13px;color:var(--text2)">← Retour au tableau de bord</a>
+  <h1 style="margin-top:1rem;font-size:26px">{{ matiere.nom }}</h1>
+  <p style="color:var(--text2);margin-bottom:2rem">{{ matiere.description }}</p>
+  <p style="color:var(--text2);font-size:14px">📚 {{ matiere.chapitres }} chapitres disponibles — contenu bientôt disponible !</p>
+</div>
+{% endblock %}

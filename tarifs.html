@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Tarifs{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding-bottom:1rem">
+  <h1>Nos <span class="text-purple">formules</span></h1>
+  <p>Simple et abordable pour chaque élève tunisien</p>
+</section>
+
+<div class="pricing-grid" style="max-width:700px;margin:2rem auto">
+  <div class="pricing-card">
+    <div class="pricing-badge">Gratuit</div>
+    <div class="pricing-name">Free</div>
+    <div class="pricing-price">0 DT<span>/toujours</span></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Pour découvrir la plateforme</p>
+    <ul class="pricing-features">
+      <li class="feat-ok">3 cours par matière</li>
+      <li class="feat-ok">5 exercices par mois</li>
+      <li class="feat-ok">Résumés de base</li>
+      <li class="feat-ok">Accès à la page Annales 2024</li>
+      <li class="feat-no">Corrections détaillées</li>
+      <li class="feat-no">Tous les chapitres</li>
+      <li class="feat-no">PDF téléchargeables</li>
+      <li class="feat-no">Nouveau contenu hebdomadaire</li>
+    </ul>
+    <a href="{{ url_for('register') }}" class="btn-outline w-full">Commencer gratuitement</a>
+  </div>
+
+  <div class="pricing-card pricing-featured">
+    <div class="pricing-badge">Recommandé pour le Bac</div>
+    <div class="pricing-name">Premium</div>
+    <div class="pricing-price">9 DT<span>/mois</span></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Tout le contenu, sans limite</p>
+    <ul class="pricing-features">
+      <li class="feat-ok">Tous les cours complets (61 chapitres)</li>
+      <li class="feat-ok">Tous les exercices corrigés</li>
+      <li class="feat-ok">Résumés détaillés</li>
+      <li class="feat-ok">PDF téléchargeables</li>
+      <li class="feat-ok">Annales complètes</li>
+      <li class="feat-ok">Nouveau contenu chaque semaine</li>
+    </ul>
+    <a href="{{ url_for('register') }}" class="btn-primary w-full">S'abonner — 9 DT/mois</a>
+    <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px">Paiement via Konnect ou Flouci</p>
+  </div>
+</div>
+
+<div style="text-align:center;margin:2rem 0">
+  <h3 style="font-size:18px;margin-bottom:1rem">Questions fréquentes</h3>
+  <div style="max-width:600px;margin:0 auto;text-align:left">
+    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:10px">
+      <strong style="font-size:13px">C'est vraiment gratuit ?</strong>
+      <p style="font-size:13px;color:var(--text2);margin-top:4px">Oui, tu accèdes à 3 cours par matière et 5 exercices par mois sans payer. Pas de carte bancaire.</p>
+    </div>
+    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:10px">
+      <strong style="font-size:13px">Le contenu suit bien le programme officiel ?</strong>
+      <p style="font-size:13px;color:var(--text2);margin-top:4px">Oui, tout est basé sur les manuels CNP officiels du Ministère de l'Éducation tunisien.</p>
+    </div>
+    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem">
+      <strong style="font-size:13px">Comment payer l'abonnement ?</strong>
+      <p style="font-size:13px;color:var(--text2);margin-top:4px">Via Konnect ou Flouci — solutions de paiement locales tunisiennes, simples et sécurisées.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

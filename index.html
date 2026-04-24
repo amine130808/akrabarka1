@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">3ème année secondaire — Sciences Informatique 2025/2026</div>
+  <h1>La plateforme qui t'aide à<br><span class="text-purple">réussir ta 3ème année</span></h1>
+  <p>Cours complets, résumés clairs et exercices corrigés basés sur le programme officiel tunisien CNP.</p>
+  <div class="hero-btns">
+    <a href="{{ url_for('register') }}" class="btn-primary btn-lg">Commencer gratuitement</a>
+    <a href="{{ url_for('tarifs') }}" class="btn-outline btn-lg">Voir les tarifs</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-bar">
+  <div class="stat-item"><span class="stat-num">5</span><span class="stat-lbl">Matières</span></div>
+  <div class="stat-item"><span class="stat-num">61</span><span class="stat-lbl">Chapitres</span></div>
+  <div class="stat-item"><span class="stat-num">200+</span><span class="stat-lbl">Exercices corrigés</span></div>
+  <div class="stat-item"><span class="stat-num">100%</span><span class="stat-lbl">Programme CNP</span></div>
+</section>
+
+<!-- MATIÈRES -->
+<section class="section">
+  <h2 class="section-title">Matières disponibles</h2>
+  <p class="section-sub">Programme officiel du Ministère de l'Éducation tunisien</p>
+  <div class="subjects-grid">
+    {% for slug, m in matieres.items() %}
+    <a href="{% if session.user %}{{ url_for('matiere', slug=slug) }}{% else %}{{ url_for('login') }}{% endif %}" class="subject-card card-{{ m.color }}">
+      <div class="subject-icon">{{ m.icon }}</div>
+      <div class="subject-name">{{ m.nom }}</div>
+      <div class="subject-count">{{ m.chapitres }} chapitres</div>
+      <div class="subject-desc">{{ m.description }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section class="section section-dark">
+  <h2 class="section-title">Simple et abordable</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-badge">Gratuit</div>
+      <div class="pricing-name">Free</div>
+      <div class="pricing-price">0 DT<span>/toujours</span></div>
+      <ul class="pricing-features">
+        <li class="feat-ok">3 cours par matière</li>
+        <li class="feat-ok">5 exercices par mois</li>
+        <li class="feat-ok">Résumés de base</li>
+        <li class="feat-no">Corrections détaillées</li>
+        <li class="feat-no">Tous les chapitres</li>
+        <li class="feat-no">PDF téléchargeables</li>
+      </ul>
+      <a href="{{ url_for('register') }}" class="btn-outline w-full">Commencer</a>
+    </div>
+    <div class="pricing-card pricing-featured">
+      <div class="pricing-badge">Recommandé</div>
+      <div class="pricing-name">Premium</div>
+      <div class="pricing-price">9 DT<span>/mois</span></div>
+      <ul class="pricing-features">
+        <li class="feat-ok">Tous les cours complets</li>
+        <li class="feat-ok">Tous les exercices corrigés</li>
+        <li class="feat-ok">Résumés détaillés</li>
+        <li class="feat-ok">PDF téléchargeables</li>
+        <li class="feat-ok">Nouveau contenu chaque semaine</li>
+      </ul>
+      <a href="{{ url_for('register') }}" class="btn-primary w-full">S'abonner — 9 DT/mois</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

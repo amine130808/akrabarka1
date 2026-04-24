@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-left">
+    <h2>Rejoins Akra Barka</h2>
+    <p>Crée ton compte gratuit et commence à apprendre maintenant.</p>
+    <ul class="auth-features">
+      <li>Accès immédiat et gratuit</li>
+      <li>Pas de carte bancaire requise</li>
+      <li>3 cours par matière offerts</li>
+      <li>Programme officiel CNP Tunisie</li>
+    </ul>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-tabs">
+      <a href="{{ url_for('login') }}" class="auth-tab">Se connecter</a>
+      <a href="{{ url_for('register') }}" class="auth-tab active">Créer un compte</a>
+    </div>
+
+    <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" name="nom" placeholder="Prénom" required>
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" name="famille" placeholder="Nom">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Adresse e-mail</label>
+        <input type="email" name="email" placeholder="exemple@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Gouvernorat</label>
+        <select name="gouvernorat" required>
+          <option value="" disabled selected>Sélectionne ton gouvernorat</option>
+          {% for g in ["Tunis","Ariana","Ben Arous","Manouba","Nabeul","Zaghouan","Bizerte","Béja","Jendouba","Kef","Siliana","Sousse","Monastir","Mahdia","Sfax","Kairouan","Kasserine","Sidi Bouzid","Gabès","Medenine","Tataouine","Gafsa","Tozeur","Kébili"] %}
+            <option value="{{ g }}">{{ g }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" name="password" placeholder="Minimum 6 caractères" required minlength="6">
+      </div>
+      <button type="submit" class="btn-primary w-full">Créer mon compte gratuit</button>
+      <p class="auth-switch">Déjà un compte ? <a href="{{ url_for('login') }}">Se connecter</a></p>
+    </form>
+  </div>
+</div>
+{% endblock %}

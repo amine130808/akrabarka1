@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Mes cours{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>Bonjour, {{ user.nom }} 👋</h1>
+      <p>Reprends là où tu t'es arrêté.</p>
+    </div>
+    {% if user.plan == 'free' %}
+    <div class="upgrade-banner">
+      <span>Tu es sur le plan <strong>Gratuit</strong></span>
+      <a href="{{ url_for('tarifs') }}" class="btn-primary btn-sm">Passer à Premium — 9 DT/mois</a>
+    </div>
+    {% else %}
+    <div class="premium-banner">
+      <span>✨ Plan <strong>Premium</strong> actif</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="progress-cards">
+    <div class="prog-card">
+      <div class="prog-num">0</div>
+      <div class="prog-lbl">Cours terminés</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">0</div>
+      <div class="prog-lbl">Exercices résolus</div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-num">{{ 'Illimité' if user.plan == 'premium' else '3/matière' }}</div>
+      <div class="prog-lbl">Accès cours</div>
+    </div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:2rem">Choisir une matière</h2>
+  <div class="subjects-grid">
+    {% for slug, m in matieres.items() %}
+    <a href="{{ url_for('matiere', slug=slug) }}" class="subject-card card-{{ m.color }}">
+      <div class="subject-icon">{{ m.icon }}</div>
+      <div class="subject-name">{{ m.nom }}</div>
+      <div class="subject-count">{{ m.chapitres }} chapitres</div>
+    </a>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
